@@ -1,17 +1,17 @@
 {
   "extension.displayName": "硬件核心监控",
-  "extension.description": "直接在 VS Code 中实时监控硬件状态和系统性能",
+  "extension.description": "在 VS Code 中实时掌握硬件状态：CPU、内存、磁盘、GPU、电池、网络等一览即达",
   "viewContainer.title": "硬件监控",
   "view.name": "硬件监控",
-  "view.welcome": "正在采集硬件数据...",
+  "view.welcome": "正在采集硬件数据…\n硬件详情稍后将在此时展示。",
   "command.category": "硬件监控",
-  "command.start.title": "开始硬件监控",
-  "command.stop.title": "停止硬件监控",
-  "command.refresh.title": "刷新硬件数据",
-  "command.dashboard.title": "打开硬件仪表盘",
-  "command.webview2.title": "打开 Webview2（路由页面）",
+  "command.start.title": "开始监控",
+  "command.stop.title": "停止监控",
+  "command.refresh.title": "刷新",
+  "command.dashboard.title": "打开仪表盘",
+  "command.webview2.title": "打开硬件监控（Webview2）",
   "configuration.title": "硬件核心监控",
-  "configuration.cpuThreshold.description": "CPU 使用率告警阈值（%）",
-  "configuration.memoryThreshold.description": "内存使用率告警阈值（%）",
-  "configuration.refreshIntervalMs.description": "硬件监控刷新间隔（毫秒），最小 500。"
+  "configuration.cpuThreshold.description": "CPU 使用率告警阈值（百分比），默认 80。",
+  "configuration.memoryThreshold.description": "内存使用率告警阈值（百分比），默认 85。",
+  "configuration.refreshIntervalMs.description": "硬件数据刷新间隔（毫秒），最小值 500。"
 }

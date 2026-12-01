@@ -1,17 +1,17 @@
 {
   "extension.displayName": "Hardware Core Monitor",
-  "extension.description": "Real-time hardware monitoring and system performance tracking directly in VS Code",
+  "extension.description": "Real-time hardware monitor for VS Code: CPU, memory, disk, GPU, battery, network and more at a glance",
   "viewContainer.title": "Hardware Monitor",
   "view.name": "Hardware Monitor",
-  "view.welcome": "Collecting hardware data...",
+  "view.welcome": "Collecting hardware data…\nHardware details will appear here shortly.",
   "command.category": "Hardware Monitor",
-  "command.start.title": "Start Hardware Monitoring",
-  "command.stop.title": "Stop Hardware Monitoring",
-  "command.refresh.title": "Refresh Hardware Data",
-  "command.dashboard.title": "Open Hardware Dashboard",
-  "command.webview2.title": "Open Webview2 (Routed Page)",
+  "command.start.title": "Start Monitoring",
+  "command.stop.title": "Stop Monitoring",
+  "command.refresh.title": "Refresh",
+  "command.dashboard.title": "Open Dashboard",
+  "command.webview2.title": "Open Hardware Monitor (Webview2)",
   "configuration.title": "Hardware Core Monitor",
-  "configuration.cpuThreshold.description": "CPU usage warning threshold (%)",
-  "configuration.memoryThreshold.description": "Memory usage warning threshold (%)",
-  "configuration.refreshIntervalMs.description": "Hardware monitoring refresh interval (ms). Minimum 500."
+  "configuration.cpuThreshold.description": "CPU usage alert threshold in percent (default 80).",
+  "configuration.memoryThreshold.description": "Memory usage alert threshold in percent (default 85).",
+  "configuration.refreshIntervalMs.description": "Interval between hardware data refreshes, in milliseconds (minimum 500)."
 }
