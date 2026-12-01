@@ -16,9 +16,14 @@ jobs:
   publish-extension:
     name: 📦 发布 VScode 插件
     runs-on: ubuntu-24.04
-    # 仅需要写 GitHub Release；Marketplace 发布使用专用 PAT
+    # 使用 Environment（首次运行会自动在仓库中创建），
+    # 必须与 Entra ID 联合凭据的实体类型一致：environment: marketplace
+    environment: marketplace
+    # 仅需要写 GitHub Release；Marketplace 发布使用 Microsoft Entra ID（OIDC 免密钥联合凭据）
+    # id-token: write 用于向 Entra ID 签发 OIDC 令牌（azure/login 联合凭据登录）
     permissions:
       contents: write
+      id-token: write
     # 条件 1: 如果是 push 事件, 确保由 tag 触发
     # 条件 2: 如果是 workflow_dispatch 事件, 则通过后续步骤判断
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -110,14 +115,28 @@ jobs:
           overwrite: true
           tag: ${{ github.ref_name }}
 
-      - name: 🚀 10. 上传到 VSCode Marketplace
-        env:
-          VSCE_PAT: ${{ secrets.VSCODE_MARKETPLACE_TOKEN }}
-        run: |
-          pnpm dlx @vscode/vsce publish \
-            --packagePath "${{ steps.package_extension.outputs.vsixPath }}"
+      - name: 🔐 10. 登录 Microsoft Entra ID（OIDC 免密钥）
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
 
-      - name: 🚀 11. 上传到 GitHub Artifact
+      - name: 🚀 11. 上传到 VSCode Marketplace（Entra ID 认证）
+        run: |
+          echo "╔══════════════════════════════════════════╗"
+          echo "  [11/12] 🚀 发布到 VSCode Marketplace（Entra ID）"
+          echo "╚══════════════════════════════════════════╝"
+          # --azure-credential 使用 azure/login 获取的 Entra ID 凭据（@vscode/vsce >= 2.26.1）
+          # 依赖：Entra 应用已作为 Publisher 成员（Contributor 角色），
+          #       且仓库变量 AZURE_CLIENT_ID / AZURE_TENANT_ID 已配置，
+          #       Entra 应用已添加针对本仓库的 GitHub Actions 联合凭据（Federated Credential）
+          pnpm dlx @vscode/vsce publish \
+            --packagePath "${{ steps.package_extension.outputs.vsixPath }}" \
+            --azure-credential
+          echo "✅ [11/12] Marketplace 发布完成"
+
+      - name: 🚀 12. 上传到 GitHub Artifact
         uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.get_info.outputs.name }}-${{ steps.get_info.outputs.version }}

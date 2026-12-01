@@ -1,0 +1,38 @@
+name: Marketplace Identity Probe
+
+# 一次性探针：查询 Entra 应用在 VSCode Marketplace 体系中的身份 ID，
+# 用于将其添加为 Publisher 成员。查询到 ID 并完成授权后可删除本工作流。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+jobs:
+  probe:
+    name: 🔎 查询 Marketplace 身份 ID
+    runs-on: ubuntu-24.04
+    # 必须与 Entra ID 联合凭据的实体类型一致：environment: marketplace
+    environment: marketplace
+    steps:
+      - name: 🔐 登录 Microsoft Entra ID（OIDC）
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: 🔎 查询 Marketplace 身份 ID
+        run: |
+          echo "──────────────────────────────────────"
+          echo "下面 JSON 输出中的 id 字段（形如 a1b2c3d4-xxxx-xxxx-xxxx-xxxxxxxxxxxx）"
+          echo "即需要添加到 Marketplace Publisher 成员中的身份 ID"
+          echo "──────────────────────────────────────"
+          az rest \
+            -u https://app.vssps.visualstudio.com/_apis/profile/profiles/me \
+            --resource 499b84ac-1321-427f-aa17-267ca6975798
+
+      - name: ✅ 完成
+        run: |
+          echo "OIDC 登录 + 身份查询均成功，说明联合凭据配置正确 ✓"
