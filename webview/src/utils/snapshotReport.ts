@@ -3,7 +3,7 @@ import { formatBytes } from "./format";
 
 /** 项目 GitHub 地址 */
 export const PROJECT_GITHUB_URL =
-  "https://github.com/heinfy/hardware-core-monitor";
+  "https://github.com/xdbq798/hardware-core-monitor";
 
 /** 格式化可选硬件字段 */
 function formatOptionalValue(value: string): string {
@@ -59,10 +59,7 @@ export function formatSnapshotReport(snapshot: MonitorSnapshot): string {
   appendSection(lines, "CPU", [
     ["制造商", formatOptionalValue(cpu.manufacturer)],
     ["型号/品牌", formatOptionalValue(cpu.model)],
-    [
-      "CPU 核心数量",
-      cpu.coreCount > 0 ? String(cpu.coreCount) : "不可用",
-    ],
+    ["CPU 核心数量", cpu.coreCount > 0 ? String(cpu.coreCount) : "不可用"],
   ]);
 
   const memory = snapshot.memory;

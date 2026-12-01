@@ -8,7 +8,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/heinfy/hardware-core-monitor.git"
+    "url": "https://github.com/xdbq798/hardware-core-monitor.git"
   },
   "engines": {
     "vscode": "^1.138.0"
