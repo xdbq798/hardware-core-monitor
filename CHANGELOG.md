@@ -1,3 +1,9 @@
+# [1.1.0](https://github.com/xdbq798/hardware-core-monitor/compare/v1.0.13...v1.1.0) (2026-12-01)
+
+### Features
+
+- **statusbar:** 状态栏新增 GPU 使用率展示 ([0b2fb2a](https://github.com/xdbq798/hardware-core-monitor/commit/0b2fb2a9b38acfb809fd06b0bf8f72d1924ba8a3))
+
 ## [1.0.13](https://github.com/heinfy/hardware-core-monitor/compare/v1.0.12...v1.0.13) (2026-10-08)
 
 ### Bug Fixes
