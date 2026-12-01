@@ -25,11 +25,27 @@ export class StatusBarController implements vscode.Disposable {
 
   /** 根据最新快照更新状态栏内容 */
   update(snapshot: MonitorSnapshot): void {
-    this.item.text = `$(pulse) CPU ${snapshot.cpu.usage.toFixed(0)}% | RAM ${snapshot.memory.usage.toFixed(0)}%`;
+    const segments = [
+      `CPU ${snapshot.cpu.usage.toFixed(0)}%`,
+      `RAM ${snapshot.memory.usage.toFixed(0)}%`,
+    ];
+
+    // 任一 GPU 报告了使用率时，取第一块可用值一并展示
+    const gpuUsage = snapshot.gpus.find(
+      (gpu) => typeof gpu.usage === "number",
+    )?.usage;
+    if (typeof gpuUsage === "number") {
+      segments.push(`GPU ${gpuUsage.toFixed(0)}%`);
+    }
+
+    this.item.text = `$(pulse) ${segments.join(" | ")}`;
     this.item.tooltip = new vscode.MarkdownString(
       [
         text.statusBar.cpuUsage(snapshot.cpu.usage.toFixed(1)),
         text.statusBar.memoryUsage(snapshot.memory.usage.toFixed(1)),
+        typeof gpuUsage === "number"
+          ? text.statusBar.gpuUsage(gpuUsage.toFixed(1))
+          : text.statusBar.gpuUnavailable(),
         "",
         text.statusBar.openDashboard(),
       ].join("\n"),

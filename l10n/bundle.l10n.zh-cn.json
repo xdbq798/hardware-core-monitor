@@ -7,6 +7,7 @@
   "Hardware Core Monitor (click to open dashboard)": "硬件核心监控（点击打开仪表盘）",
   "CPU: {0}%": "CPU：{0}%",
   "Memory: {0}%": "内存：{0}%",
+  "GPU: {0}%": "GPU：{0}%",
   "Click to open the full dashboard": "点击打开完整仪表盘",
   "High CPU usage: {0}% (threshold: {1}%)": "CPU 使用率过高：{0}%（阈值 {1}%）",
   "High memory usage: {0}% (threshold: {1}%)": "内存使用率过高：{0}%（阈值 {1}%）",

@@ -24,6 +24,7 @@ export const text = {
     cpuUsage: (usage: string): string => vscode.l10n.t("CPU: {0}%", usage),
     memoryUsage: (usage: string): string =>
       vscode.l10n.t("Memory: {0}%", usage),
+    gpuUsage: (usage: string): string => vscode.l10n.t("GPU: {0}%", usage),
     gpuModel: (model: string): string => vscode.l10n.t("GPU: {0}", model),
     gpuUnavailable: (): string => vscode.l10n.t("GPU: unavailable"),
     diskIo: (readSpeed: string, writeSpeed: string): string =>
@@ -49,7 +50,10 @@ export const text = {
     cpuRootSummary: (usage: string, model: string): string =>
       vscode.l10n.t("{0} · {1}", usage, model),
     cpuTooltip: (usage: string): string =>
-      vscode.l10n.t("Total CPU usage: {0}%. Expand to view CPU details.", usage),
+      vscode.l10n.t(
+        "Total CPU usage: {0}%. Expand to view CPU details.",
+        usage,
+      ),
     memory: (): string => vscode.l10n.t("Memory"),
     memoryRootSummary: (usage: string, total: string): string =>
       vscode.l10n.t("{0} · {1}", usage, total),
@@ -74,17 +78,13 @@ export const text = {
       vscode.l10n.t("↓ {0} · ↑ {1}", readSpeed, writeSpeed),
     gpu: (): string => vscode.l10n.t("GPU"),
     gpuTooltip: (usage: string): string =>
-      vscode.l10n.t(
-        "GPU usage: {0}%. Expand to view GPU details.",
-        usage,
-      ),
+      vscode.l10n.t("GPU usage: {0}%. Expand to view GPU details.", usage),
     gpuModel: (): string => vscode.l10n.t("GPU Model"),
     gpuVendor: (): string => vscode.l10n.t("GPU Vendor"),
     gpuVram: (): string => vscode.l10n.t("VRAM"),
     gpuBus: (): string => vscode.l10n.t("Bus"),
     gpuCores: (): string => vscode.l10n.t("GPU cores"),
-    gpuProcessTechnology: (): string =>
-      vscode.l10n.t("GPU Process Technology"),
+    gpuProcessTechnology: (): string => vscode.l10n.t("GPU Process Technology"),
     gpuTdp: (): string => vscode.l10n.t("GPU TDP"),
     gpuSharedMemory: (): string => vscode.l10n.t("Shared memory"),
     gpuUnavailable: (): string =>
@@ -101,10 +101,8 @@ export const text = {
       vscode.l10n.t("No display information is available on this system"),
     displayModel: (): string => vscode.l10n.t("Display Model"),
     displayVendor: (): string => vscode.l10n.t("Display Vendor"),
-    displayNativeResolution: (): string =>
-      vscode.l10n.t("Native Resolution"),
-    displayCurrentResolution: (): string =>
-      vscode.l10n.t("Current Resolution"),
+    displayNativeResolution: (): string => vscode.l10n.t("Native Resolution"),
+    displayCurrentResolution: (): string => vscode.l10n.t("Current Resolution"),
     displayRefreshRate: (): string => vscode.l10n.t("Refresh Rate"),
     displayPixelDepth: (): string => vscode.l10n.t("Color Depth"),
     displayPhysicalSize: (): string => vscode.l10n.t("Physical Size"),
@@ -133,11 +131,7 @@ export const text = {
       vscode.l10n.t("{0} network interfaces", count),
     bluetooth: (): string => vscode.l10n.t("Bluetooth"),
     bluetoothSummary: (deviceCount: number, connectedCount: number): string =>
-      vscode.l10n.t(
-        "{0} devices · {1} connected",
-        deviceCount,
-        connectedCount,
-      ),
+      vscode.l10n.t("{0} devices · {1} connected", deviceCount, connectedCount),
     bluetoothControllerSummary: (vendor: string, chipset: string): string =>
       vscode.l10n.t("{0} · {1}", vendor, chipset),
     bluetoothDevices: (count: number): string =>
@@ -160,7 +154,8 @@ export const text = {
       vscode.l10n.t("Controller address"),
     bluetoothNoPairedDevices: (): string =>
       vscode.l10n.t("No paired Bluetooth devices"),
-    deviceType: (type: string): string => vscode.l10n.t("Device type: {0}", type),
+    deviceType: (type: string): string =>
+      vscode.l10n.t("Device type: {0}", type),
     connectionStatus: (status: string): string =>
       vscode.l10n.t("Connection status: {0}", status),
     manufacturer: (name: string): string =>
@@ -195,14 +190,12 @@ export const text = {
     memoryModel: (): string => vscode.l10n.t("Memory Model"),
     memoryManufacturer: (): string => vscode.l10n.t("Memory Manufacturer"),
     memoryType: (): string => vscode.l10n.t("Memory Type"),
-    memoryTotalCapacity: (): string =>
-      vscode.l10n.t("Memory Total Capacity"),
+    memoryTotalCapacity: (): string => vscode.l10n.t("Memory Total Capacity"),
     memoryUsed: (): string => vscode.l10n.t("Memory Used"),
     memoryCached: (): string => vscode.l10n.t("Memory Cached Files"),
     memorySwapUsed: (): string => vscode.l10n.t("Memory Swap Used"),
     memoryTdp: (): string => vscode.l10n.t("Memory TDP"),
-    memoryModuleCapacity: (): string =>
-      vscode.l10n.t("Memory Module Capacity"),
+    memoryModuleCapacity: (): string => vscode.l10n.t("Memory Module Capacity"),
     motherboard: (): string => vscode.l10n.t("Motherboard"),
     motherboardTooltip: (): string =>
       vscode.l10n.t("Expand to view motherboard details."),
@@ -212,8 +205,7 @@ export const text = {
       vscode.l10n.t("Motherboard Manufacturer"),
     motherboardModel: (): string => vscode.l10n.t("Motherboard Model"),
     motherboardVersion: (): string => vscode.l10n.t("Motherboard Version"),
-    motherboardMaxMemory: (): string =>
-      vscode.l10n.t("Motherboard Max Memory"),
+    motherboardMaxMemory: (): string => vscode.l10n.t("Motherboard Max Memory"),
     motherboardMemorySlots: (): string =>
       vscode.l10n.t("Motherboard Memory Slots"),
     motherboardMemorySlotsValue: (count: number): string =>
